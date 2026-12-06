@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Molecular Dynamics Academy</title>
+  <link rel="stylesheet" href="/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-kicker">Module 1 · Fundamentals</div>
+        <h1 class="brand-title">Molecular Dynamics Academy</h1>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-head">
+          <span>Lesson 01 Progress</span>
+          <span id="progress-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <ul class="milestone-list">
+          <li><label><input type="checkbox" id="ms-predictions" /> Pre-simulation predictions</label></li>
+          <li><label><input type="checkbox" id="ms-diagrams" /> Interactive diagrams explored</label></li>
+          <li><label><input type="checkbox" id="ms-lab" /> Phase-Space Bench completed</label></li>
+          <li><label><input type="checkbox" id="ms-exercise" /> Exercise 01 tests passed</label></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="nav-label">Curriculum</div>
+        <div class="lesson-list" id="lesson-list"></div>
+      </div>
+
+      <nav class="jump-nav" id="jump-nav" aria-label="Lesson sections">
+        <div class="nav-label">Lesson 01 Sections</div>
+        <a href="#sec-theory">1. Theory &amp; MD Units</a>
+        <a href="#sec-diagrams">2. Interactive Diagrams</a>
+        <a href="#sec-predictions">3. Predictions</a>
+        <a href="#sec-lab">4. Game-Anything Lab</a>
+        <a href="#sec-exercise">5. Python Exercise</a>
+        <a href="#sec-refs">6. References &amp; Notes</a>
+      </nav>
+    </aside>
+
+    <main class="main" id="main-content"></main>
+  </div>
+
+  <script src="/vendor/katex/katex.min.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
