@@ -1,0 +1,148 @@
+{
+  "id": "lesson-01-phase-space",
+  "title": "Phase-Space Bench",
+  "tagline": "Prepare an isolated N-atom microstate in the center-of-mass frame and verify zero drift under free flight.",
+  "knowledgeGoal": "Prepare an isolated N-atom microstate in the center-of-mass frame by tuning atomic velocities and positions according to mass-weighted momentum conservation (P_tot = sum m_i v_i = 0) and center-of-mass position (R_COM = sum m_i r_i / M), verified under free-flight kinematics.",
+  "genre": "scientific state-preparation puzzle",
+  "minutes": 5,
+  "entry": "game/index.html",
+  "viewport": { "width": 1280, "height": 720 },
+  "playtest": {
+    "episodes": 12,
+    "randomEpisodes": 30,
+    "idleEpisodes": 4,
+    "maxSteps": 60,
+    "minWinSteps": 2,
+    "rollouts": 4,
+    "rolloutDepth": 16
+  },
+  "version": "0.1.0",
+  "i18n": {
+    "locales": ["en"],
+    "default": "en",
+    "dir": "game/i18n"
+  },
+  "domain": "molecular dynamics",
+  "baselines": {
+    "informed": "agents/informed.mjs"
+  },
+  "onboarding": {
+    "firstAction": "vx-dec-5"
+  },
+  "look": {
+    "dimension": "2d",
+    "style": "scientific-instrument",
+    "stylisation": "Minimalist 2D laboratory coordinate bench on crisp slate-paper background with precision Ångström gridlines, vector arrows, and color-coded physical quantities.",
+    "palette": ["#F8FAFC", "#0F172A", "#2563EB", "#0D9488", "#D97706", "#DC2626"],
+    "camera": "Orthographic 2D phase-space coordinate plane centered at (0, 0) Å.",
+    "conceit": "Molecular dynamics initial-state preparation instrument"
+  },
+  "env": {
+    "version": 1,
+    "observationSpace": {
+      "type": "object",
+      "required": [
+        "difficulty",
+        "movesLeft",
+        "maxMoves",
+        "selectedAtom",
+        "requirePos",
+        "atoms",
+        "comPos",
+        "comVel",
+        "totalMomentum",
+        "targetCom",
+        "velTol",
+        "posTol",
+        "minRelSpeed"
+      ],
+      "properties": {
+        "difficulty": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "movesLeft": { "type": "integer", "minimum": 0 },
+        "maxMoves": { "type": "integer", "minimum": 1 },
+        "selectedAtom": { "type": "integer", "minimum": 1, "maximum": 2 },
+        "requirePos": { "type": "boolean" },
+        "atoms": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["id", "symbol", "mass", "x", "y", "vx", "vy", "locked"],
+            "properties": {
+              "id": { "type": "string" },
+              "symbol": { "type": "string" },
+              "mass": { "type": "number", "minimum": 1 },
+              "x": { "type": "number" },
+              "y": { "type": "number" },
+              "vx": { "type": "number" },
+              "vy": { "type": "number" },
+              "locked": { "type": "boolean" }
+            }
+          }
+        },
+        "comPos": {
+          "type": "object",
+          "required": ["x", "y"],
+          "properties": { "x": { "type": "number" }, "y": { "type": "number" } }
+        },
+        "comVel": {
+          "type": "object",
+          "required": ["x", "y"],
+          "properties": { "x": { "type": "number" }, "y": { "type": "number" } }
+        },
+        "totalMomentum": {
+          "type": "object",
+          "required": ["x", "y"],
+          "properties": { "x": { "type": "number" }, "y": { "type": "number" } }
+        },
+        "targetCom": {
+          "type": "object",
+          "required": ["x", "y"],
+          "properties": { "x": { "type": "number" }, "y": { "type": "number" } }
+        },
+        "velTol": { "type": "number", "minimum": 0 },
+        "posTol": { "type": "number", "minimum": 0 },
+        "minRelSpeed": { "type": "number", "minimum": 0 }
+      }
+    },
+    "actionSpace": {
+      "select-1": {},
+      "select-2": {},
+      "vx-dec-5": {},
+      "vx-inc-5": {},
+      "vy-dec-5": {},
+      "vy-inc-5": {},
+      "vx-dec-1": {},
+      "vx-inc-1": {},
+      "vy-dec-1": {},
+      "vy-inc-1": {},
+      "x-dec": {},
+      "x-inc": {},
+      "y-dec": {},
+      "y-inc": {},
+      "run-flight": {}
+    },
+    "tasks": {
+      "difficulties": [1, 2, 3],
+      "defaultDifficulty": 1,
+      "splits": {
+        "train": { "from": 100000, "to": 199999 },
+        "heldout": { "from": 400000, "to": 499999 },
+        "showcase": { "from": 700000, "to": 709999 }
+      }
+    },
+    "capabilities": [
+      {
+        "id": "center-of-mass-preparation",
+        "description": "Prepare an isolated N-atom microstate with zero total momentum and target center-of-mass position across heterogeneous atomic masses.",
+        "eval": {
+          "split": "heldout",
+          "difficulties": [1, 2, 3],
+          "metrics": ["success", "score"]
+        },
+        "leakCheck": "Vary reset seed, RNG state, and future flight diagnostics while keeping current atomic masses, coordinates, and velocities fixed."
+      }
+    ]
+  }
+}

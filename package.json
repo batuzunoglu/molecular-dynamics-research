@@ -1,0 +1,14 @@
+{
+  "name": "molecular-dynamics-research",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Progressive Molecular Dynamics learning environment, interactive Game-Anything labs, and Molecular Dynamics Academy.",
+  "scripts": {
+    "academy": "node academy/server.mjs",
+    "test:academy": "node academy/test_browser.mjs"
+  },
+  "dependencies": {
+    "game-anything": "https://github.com/HKUDS/Game-Anything/archive/5385cdc91bf689bab9e91b7a0bc9b7df40207bcd.tar.gz",
+    "katex": "0.16.22"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "title": "Phase-Space Bench — Lesson 01",
+  "status.ready": "Tune the selected atom so P_tot = 0, then run the 100 fs free-flight check.",
+  "status.selected": "Selected tunable atom.",
+  "status.adjusted": "Microstate updated.",
+  "status.drift": "COM drifted during free flight (V_COM != 0). Balance P_tot = sum(m_i * v_i) = 0.",
+  "status.posOff": "V_COM is balanced, but R_COM is outside the target tolerance.",
+  "status.noRel": "Relative velocity between atoms is zero; keep internal motion non-zero.",
+  "status.won": "Verified: Zero-drift microstate (V_COM = 0) confirmed over 100 fs free flight.",
+  "status.lost": "Budget exhausted before achieving a verified zero-drift microstate.",
+  "action.select": "Select {symbol}",
+  "action.flight": "Run Free-Flight (100 fs)",
+  "action.retry": "Reset Bench",
+  "toggle.momentum": "Show p = m·v",
+  "hud.tier": "Tier {tier}",
+  "hud.moves": "Moves {left}/{max}",
+  "ending.won": "PASS",
+  "ending.lost": "FAIL"
+}

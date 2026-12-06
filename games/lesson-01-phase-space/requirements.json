@@ -1,0 +1,9 @@
+{
+  "id": "lesson-01-phase-space",
+  "title": "Phase-Space Bench",
+  "requirements": [
+    { "id": "R1", "text": "Display atomic positions, velocities, masses, and live mass-weighted R_COM, V_COM, and P_tot." },
+    { "id": "R2", "text": "Require mass-weighted momentum balancing (P_tot = 0) rather than equal-velocity cancellation." },
+    { "id": "R3", "text": "Verify zero-drift state via 100 fs free-flight kinematics." }
+  ]
+}

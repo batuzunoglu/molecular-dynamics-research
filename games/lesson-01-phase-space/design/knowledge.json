@@ -1,0 +1,31 @@
+{
+  "domain": "molecular dynamics",
+  "lesson": "01-atomic-positions-velocities-masses",
+  "rules": [
+    {
+      "id": "center-of-mass-position",
+      "statement": "The center-of-mass position is the mass-weighted average of atomic positions: R_COM = sum(m_i * r_i) / sum(m_i).",
+      "source": "Goldstein, Poole, & Safko (2002), Classical Mechanics, Ch. 1"
+    },
+    {
+      "id": "linear-momentum-and-com-velocity",
+      "statement": "Total linear momentum is P_tot = sum(m_i * v_i), and the center-of-mass velocity is V_COM = P_tot / M.",
+      "source": "Frenkel & Smit (2002), Understanding Molecular Simulation, Ch. 3"
+    },
+    {
+      "id": "galilean-invariance-of-relative-velocity",
+      "statement": "Subtracting V_COM from every atom's velocity transforms to the zero-momentum frame while preserving all pairwise relative velocities v_i - v_j. Note: rigid-body center-of-mass drift alone is not the 'flying ice cube' artifact, which refers specifically to kinetic energy draining from internal vibrational modes into zero-frequency translational/rotational modes under repeated global velocity rescaling.",
+      "source": "Allen & Tildesley (2017), Computer Simulation of Liquids, Ch. 3; Harvey, Tan, & Cheatham (1998), J. Comput. Chem. 19(7), 726-740"
+    },
+    {
+      "id": "free-flight-kinematics",
+      "statement": "Individual particle linear motion r_i(t + dt) = r_i(t) + v_i * dt holds only when the net force on each particle is zero (F_i^net = F_i^int + F_i^ext = 0).",
+      "source": "Goldstein, Poole, & Safko (2002), Classical Mechanics, Ch. 1"
+    },
+    {
+      "id": "center-of-mass-motion",
+      "statement": "Center-of-mass linear motion R_COM(t + dt) = R_COM(t) + V_COM * dt holds whenever the net external force vanishes (F_tot^ext = 0) and internal forces obey Newton's third law (F_ij = -F_ji), even when individual particles accelerate under internal interactions.",
+      "source": "Tuckerman (2010), Statistical Mechanics: Theory and Molecular Simulation, Ch. 1"
+    }
+  ]
+}
